@@ -6,7 +6,7 @@ RuntimeConfig ConfigStore::load() {
     RuntimeConfig cfg;
 
     Preferences prefs;
-    prefs.begin("horloge", true);
+    prefs.begin("SolarClock", true);
     cfg.latitudeDeg = prefs.getDouble("lat", def.latitudeDeg);
     cfg.longitudeDeg = prefs.getDouble("lon", def.longitudeDeg);
     cfg.locationName = prefs.getString("loc", def.locationName);
@@ -26,7 +26,7 @@ RuntimeConfig ConfigStore::load() {
 
 void ConfigStore::save(const RuntimeConfig& cfg) {
     Preferences prefs;
-    prefs.begin("horloge", false);
+    prefs.begin("SolarClock", false);
     prefs.putDouble("lat", cfg.latitudeDeg);
     prefs.putDouble("lon", cfg.longitudeDeg);
     prefs.putString("loc", cfg.locationName);

@@ -45,7 +45,7 @@ void setup() {
 
     if (!hasSsid) {
         WiFi.mode(WIFI_AP);
-        WiFi.softAP("Horloge-Setup");
+        WiFi.softAP("SolarClock-Setup");
         apStarted = true;
         webServer->begin(true);
     } else {
@@ -67,7 +67,7 @@ void loop() {
     // Démarre un point d'accès de secours si pas de Wi-Fi après 10s
     if (!apStarted && !wifiMgr->isConnected() && nowMs > 10000) {
         WiFi.mode(WIFI_AP_STA);
-        WiFi.softAP("Horloge-Setup");
+        WiFi.softAP("SolarClock-Setup");
         apStarted = true;
     }
 

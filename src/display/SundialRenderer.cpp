@@ -78,13 +78,13 @@ void SundialRenderer::render(
         canvas.drawString(buf, CX, 44);
 
         if (localTime.valid) {
-            snprintf(buf, sizeof(buf), "Legale  %02d:%02d:%02d", localTime.hour, localTime.minute, localTime.second);
+            snprintf(buf, sizeof(buf), "Legal   %02d:%02d:%02d", localTime.hour, localTime.minute, localTime.second);
             canvas.setTextColor(COL_TEXT);
             canvas.drawString(buf, CX, 68);
         }
 
         if (solar.valid) {
-            snprintf(buf, sizeof(buf), "Solaire %02d:%02d:%02d", solar.solarHour, solar.solarMinute, solar.solarSecond);
+            snprintf(buf, sizeof(buf), "Solar   %02d:%02d:%02d", solar.solarHour, solar.solarMinute, solar.solarSecond);
             canvas.setTextColor(COL_SOLAR);
             canvas.drawString(buf, CX, 86);
 
@@ -92,7 +92,7 @@ void SundialRenderer::render(
             canvas.setTextColor(COL_TEXT);
             canvas.drawString(buf, CX, 108);
 
-            snprintf(buf, sizeof(buf), "Eq. Temps: %+.1f min", solar.equationOfTimeMin);
+            snprintf(buf, sizeof(buf), "Eq. Time: %+.1f min", solar.equationOfTimeMin);
             canvas.setTextColor(COL_SUBTEXT);
             canvas.drawString(buf, CX, 126);
 
@@ -100,7 +100,7 @@ void SundialRenderer::render(
                 char sr[8], ss[8];
                 formatUtcHoursToLocal(solar.sunriseUtcHours, sr, sizeof(sr));
                 formatUtcHoursToLocal(solar.sunsetUtcHours, ss, sizeof(ss));
-                snprintf(buf, sizeof(buf), "Lever %s  Coucher %s", sr, ss);
+                snprintf(buf, sizeof(buf), "Rise %s  Set %s", sr, ss);
                 canvas.setTextColor(COL_NOON_LINE);
                 canvas.drawString(buf, CX, 148);
             }
@@ -116,7 +116,7 @@ void SundialRenderer::render(
         canvas.drawString(buf, CX, 178);
 
         canvas.setTextColor(COL_SUBTEXT);
-        canvas.drawString("Tap: retour cadran", CX, 206);
+        canvas.drawString("Tap: back to dial", CX, 206);
         return;
     }
 
@@ -211,7 +211,7 @@ void SundialRenderer::render(
         if (isNight) {
             canvas.setTextColor(COL_SUBTEXT);
             canvas.setTextSize(1);
-            canvas.drawString("Nuit", CX, 212);
+            canvas.drawString("Night", CX, 212);
         } else {
             snprintf(buf, sizeof(buf), "Az %.0f  El %.0f", solar.azimuthDeg, solar.elevationDeg);
             canvas.setTextColor(COL_SUBTEXT);
